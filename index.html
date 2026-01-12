@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAP8 Location QR Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📦 DAP8 Location QR Generator</h1>
+            <p class="subtitle">Generate QR codes for bag locations</p>
+        </header>
+
+        <div class="search-section">
+            <div class="input-group">
+                <label for="locationInput">Enter Location:</label>
+                <input 
+                    type="text" 
+                    id="locationInput" 
+                    placeholder="e.g., A1-1A" 
+                    autocomplete="off"
+                    autofocus
+                >
+                <button id="generateBtn" class="btn-primary">Generate QR Code</button>
+            </div>
+            <div id="suggestions" class="suggestions"></div>
+        </div>
+
+        <div id="resultSection" class="result-section" style="display: none;">
+            <div class="result-card">
+                <h2>Location: <span id="locationName"></span></h2>
+                <div id="qrcode" class="qr-container"></div>
+                <p class="resource-id">Resource ID: <span id="resourceId"></span></p>
+                <button id="downloadBtn" class="btn-secondary">Download QR Code</button>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="error-message" style="display: none;"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="locations_data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
